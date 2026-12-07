@@ -1,0 +1,62 @@
+---
+title: "LLM observability with NexAITrace and OpenLLMetry"
+sidebarTitle: "NexAITrace"
+---
+
+[NexAITrace](https://nexaitrace.com) is a self-hosted monitoring tool for AI agents. It runs in your own cloud
+(Docker Compose or Helm) and receives OpenTelemetry traces over OTLP/HTTP. It groups spans into agent runs and shows
+model calls, tokens, cost, tool calls and failed runs, including runs that answered after a tool failed.
+
+<Steps>
+<Step title="Install the SDK">
+
+```bash
+pip install traceloop-sdk
+```
+
+</Step>
+<Step title="Get an ingestion key">
+
+In NexAITrace, open **Projects**, create a project and copy its ingestion key (it starts with `nxt_`).
+If you don't have NexAITrace running yet, see the [quick start](https://nexaitrace.com/docs/quick-start).
+
+</Step>
+<Step title="Point the SDK at NexAITrace">
+
+```bash
+TRACELOOP_BASE_URL=https://<your-nexaitrace-host>
+TRACELOOP_HEADERS="Authorization=Bearer%20nxt_xxxxxxxx"
+TRACELOOP_METRICS_ENABLED=false
+TRACELOOP_TRACE_CONTENT=false
+```
+
+- The `%20` is an encoded space and is required.
+- NexAITrace receives traces only, so switch metrics export off.
+- `TRACELOOP_TRACE_CONTENT=false` keeps prompts and answers out of the traces. NexAITrace also removes them on
+  arrival unless the project allows content.
+
+</Step>
+<Step title="Initialize the SDK">
+
+```python
+from traceloop.sdk import Traceloop
+from traceloop.sdk.decorators import agent, tool
+
+Traceloop.init(app_name="my-agent")
+
+@tool(name="get_weather")
+def get_weather(city: str) -> str:
+    ...
+
+@agent(name="weather_agent")
+def run(question: str) -> str:
+    ...
+```
+
+The `@agent` (or `@workflow`) span becomes one run in NexAITrace, with its model calls and tool calls under it.
+
+</Step>
+</Steps>
+
+For other frameworks and the plain OpenTelemetry environment variables, see the
+[NexAITrace framework guide](https://nexaitrace.com/docs/frameworks).
