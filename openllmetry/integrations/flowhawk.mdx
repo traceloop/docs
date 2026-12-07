@@ -1,0 +1,20 @@
+---
+title: "LLM Observability with Flowhawk and OpenLLMetry"
+sidebarTitle: "Flowhawk"
+---
+
+<Frame>
+  <img src="/img/integrations/flowhawk.png" />
+</Frame>
+
+[Flowhawk](https://flowhawk.dev) is an observability platform built on OpenTelemetry. It shows each model call's model, tokens, cost and latency next to the rest of the request, and groups tool and model calls into agent runs.
+Route the traces to Flowhawk's OTLP endpoint and set an ingest key (in Flowhawk, **Settings > API keys**, kind **Services**):
+
+```bash
+TRACELOOP_BASE_URL=https://ingest.flowhawk.dev
+TRACELOOP_HEADERS="Authorization=Bearer%20<YOUR_INGEST_KEY>"
+```
+
+The space after `Bearer` is written `%20`, because header values in environment variables are URL-encoded.
+
+For more information check out the [Flowhawk guide](https://flowhawk.dev/integrations/llm-observability#openllmetry).
