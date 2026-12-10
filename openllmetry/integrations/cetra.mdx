@@ -17,13 +17,14 @@ pip install traceloop-sdk openai
 </Step>
 <Step title="Set up environment variables">
 
-Create an `sk-cetra-…` API key in your cetra project, then point the Traceloop SDK at your cetra server. The SDK adds `/v1/traces` to the base URL and sends the API key as an `Authorization: Bearer` header.
+Create an `sk-cetra-…` API key in your cetra project, then point the Traceloop SDK at your cetra server. The SDK adds `/v1/traces` to the base URL and sends the API key as an `Authorization: Bearer` header. The example below calls OpenAI, so set your OpenAI API key too.
 
 ```bash
 # cetra Cloud: https://eu1.cetra.sh
 # Self-hosted (cetra serve): http://localhost:8080
-TRACELOOP_BASE_URL="<CETRA_URL>"
-TRACELOOP_API_KEY="<SK_CETRA_KEY>"
+export TRACELOOP_BASE_URL="<CETRA_URL>"
+export TRACELOOP_API_KEY="<SK_CETRA_KEY>"
+export OPENAI_API_KEY="<OPENAI_API_KEY>"
 ```
 
 </Step>
